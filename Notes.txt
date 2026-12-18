@@ -131,8 +131,8 @@ private internet access(s3 & dynamodb) = gateway vpc end point.
 
 28>     ingesting              + storing + lifecycle
            |                       |            |
-    (kdf)      (kds)               s3         lifecycle
-   realtime      near realtime
+    (kdf)       (kds)               s3         lifecycle
+   realtime       near realtime
    delivers         delivers
    only to s3,       to every
    redshift,         service
@@ -154,7 +154,42 @@ private internet access(s3 & dynamodb) = gateway vpc end point.
 
 36 > Jab private vpc mai sai data bahar bhejna ho toh ---> Gateway vpc endpoint
 
-37> 
+37> • IAM Credentials Report (account-level)
+    • IAM Access Advisor (user-level)
+
+
+
+38>network drive - ebs
+  high-performance hardware disk - EC2 Instance Store
+                                Better I/O performance
+                                EC2 Instance Store lose their storage if they’re stopped (ephemeral)
+                                Good for buffer / cache / scratch data / temporary content
+                                Risk of data loss if hardware fails
+
+
+
+39> Placement group: Placement group intruct krta hai aws ko ki kese server create krne hai
+              |
+              |
+              |
+      ------------------
+      |       |        |
+cluster     Spread    Partition
+
+
+Cluster: close together = crazy fast = high risk (application; big data, ai/ml)
+Spread: separate = safe = small scale (7 instace limit)
+partition: Up to 7 partitions per AZ• Up to 100s of EC2 instances.
+
+
+ 40> Types of kms key: 
+ aws owned key - used for SSE-S3, SSE-SQS, SSE-DDB(default key)  
+ aws managed key - aws/service-name ,example: aws/rds                                
+ imported kms key:
+
+ 
+ 50> 
+
 
 
 
