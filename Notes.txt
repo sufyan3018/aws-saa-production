@@ -157,7 +157,10 @@ private internet access(s3 & dynamodb) = gateway vpc end point.
 37> • IAM Credentials Report (account-level)
     • IAM Access Advisor (user-level)
 
-
+38> Changing a trust policy does not cancel tokens that already exist. Revoking older sessions does.
+39> React to a change in a table without touching the applications: DynamoDB Streams with Lambda.
+40> Works with the default network ACL and times out with a custom one? Check the ephemeral ports in the other direction.
+41> 
 
 38>network drive - ebs
   high-performance hardware disk - EC2 Instance Store
@@ -188,11 +191,46 @@ partition: Up to 7 partitions per AZ• Up to 100s of EC2 instances.
  imported kms key:
 
  
- 50> 
+50>
+(1). Inside Elastic Load Balancing (ELB)
 
+These are the standard, standalone load balancers managed directly under the ELB console:
+• Application Load Balancer (ALB)
+• Network Load Balancer (NLB)
+• Gateway Load Balancer (GWLB)
+• Classic Load Balancer (CLB)
+• ELB for Envoy
 
+(2). Other AWS services that load balance (Outside ELB)
 
+AWS offers other networking and edge services that distribute traffic, though they are distinct products with their own consoles and pricing:
+• AWS Global Accelerator: Routes global user traffic over the AWS private network using static Anycast IPs, often sitting in front of ALBs or NLBs across multiple AWS regions.
+• Amazon Route 53: A DNS service that can perform basic, DNS-level load balancing (like weighted or latency-based routing) across different endpoints.
+• Amazon API Gateway / AWS App Mesh: Both handle traffic routing and load balancing specifically tailored for APIs and service-to-service microservice communication.
 
+51> NLB has static ip where as alb does not have an static ip.
+
+52>  Cross-Zone Load Balancing
+• Application Load Balancer
+• Enabled by default (can be disabled at the Target Group level)
+• No charges for inter AZ data
+• Network Load Balancer & Gateway Load Balancer
+• Disabled by default
+• You pay charges ($) for inter AZ data if enabled
+• Classic Load Balancer
+• Disabled by default
+• No charges for inter AZ data if enabled
+
+53> The load balancer uses an X.509 certificate (SSL/TLS server certificate)
+
+54> After a scaling activity happens, you are in
+the cooldown period (default 300
+seconds)
+• During the cooldown period, the ASG will
+not launch or terminate additional
+instances (to allow for metrics to stabilize)
+
+55>  Up to 15 Read Replicas FOr RDS read replica.
 
 AWS Systems Manager (SSM) is organized into four primary operational capability groups. Under these categories, AWS includes more than a dozen specialized sub-services and tools:
 
